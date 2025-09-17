@@ -1,5 +1,4 @@
-```lua
-local MenuSize = vec2(500, 300)
+local MenuSize = vec2(600, 350)
 local MenuStartCoords = vec2(500, 500) 
 
 local TabsBarWidth = 0 -- The width of the tabs bar, height is assumed to be MenuHeight as it goes top to bottom
@@ -38,13 +37,41 @@ MachoMenuButton(FirstSection, "Close", function()
 
 -- Second tab
 SecondSection = MachoMenuGroup(MenuWindow, "Section Two", SectionTwoStart.x, SectionTwoStart.y, SectionTwoEnd.x, SectionTwoEnd.y)
-MachoMenuButton(SecondSection, "Close", function()
-    MachoMenuDestroy(MenuWindow)
+
+MenuSliderHandle = MachoMenuSlider(SecondSection, "Slider", 10, 0, 100, "%", 0, function(Value)
+    print("Slider updated with value ".. Value)
+end)
+
+MachoMenuCheckbox(SecondSection, "Checkbox", 
+    function()
+        print("Enabled")
+    end,
+    function()
+        print("Disabled")
+    end
+)
+
+TextHandle = MachoMenuText(SecondSection, "SomeText")
+
+MachoMenuButton(SecondSection, "Change Text Example", function()
+    MachoMenuSetText(TextHandle, "ChangedText")
   end)
+
 
 -- Third tab
 ThirdSection = MachoMenuGroup(MenuWindow, "Section Three", SectionThreeStart.x, SectionThreeStart.y, SectionThreeEnd.x, SectionThreeEnd.y)
-MachoMenuButton(ThirdSection, "Close", function()
-    MachoMenuDestroy(MenuWindow)
+
+InputBoxHandle = MachoMenuInputbox(ThirdSection, "Input", "...")
+MachoMenuButton(ThirdSection, "Print Input", function()
+    local LocatedText = MachoMenuGetInputbox(InputBoxHandle)
+    print(LocatedText)
   end)
-```
+
+DropDownHandle = MachoMenuDropDown(ThirdSection, "Drop Down", 
+    function(Index)
+        print("New Value is " .. Index)
+    end, 
+    "Selectable 1",
+    "Selectable 2",
+    "Selectable 3"
+)
